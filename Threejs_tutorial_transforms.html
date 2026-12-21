@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1" />
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+    <style>
+      body {
+        margin: 0px;
+        overflow: hidden;
+      }
+    </style>
+
+    <title>Three.js basic setup</title>
+  </head>
+
+  <body>
+    <script type="module">
+      import * as THREE from 'https://unpkg.com/three@latest/build/three.module.js';
+      // create a WebGLRenderer and set its width and height
+      const renderer = new THREE.WebGLRenderer( );
+      renderer.setSize( window.innerWidth, window.innerHeight );
+
+      // add the automatically created canvas element to the page
+      document.body.appendChild( renderer.domElement );
+
+      // create a Scene
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color( 0xffffff ); //to change the bg color
+
+      // create a PerspectiveCamera
+      const fov = 75;
+      const aspect = window.innerWidth / window.innerHeight;
+      const nearClippingPlane = 0.1;
+      const farClippingPlane = 1000;
+      const camera = new THREE.PerspectiveCamera( fov, aspect, nearClippingPlane, farClippingPlane );
+      camera.position.set( 0, 0, 10 );
+
+      // create a TorusKnotBufferGeometry
+      const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+
+      // create a MeshBasicMaterial and set its color to purple
+      const material = new THREE.MeshBasicMaterial( {
+        color: 0xb300b3, 
+      } );
+
+      // create a Mesh containing the geometry and material and add it to the scene
+      const mesh = new THREE.Mesh( geometry, material );
+      mesh.position.x = -3;
+      mesh.rotation.y = Math.PI/4;
+      mesh.scale.set(6,10,1);
+      mesh.updateMatrix();
+      const m = mesh.matrix.elements;
+      console.table([
+        [m[0],  m[4],  m[8],  m[12]],
+        [m[1],  m[5],  m[9],  m[13]],
+        [m[2],  m[6],  m[10], m[14]],
+        [m[3],  m[7],  m[11], m[15]]
+      ]);
+      
+      scene.add( mesh );
+
+        // render a frame
+        renderer.render( scene, camera );
+        
+    </script>
+
+    <a href="index.html">Return to Index</a>
+  </body>
+
+</html>
