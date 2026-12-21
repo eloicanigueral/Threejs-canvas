@@ -22,7 +22,8 @@ Els objectes visibles són malles (`Mesh`), creades combinant una geometria (la 
 
 ## Els exemples
 
-- [`Threejs_tutorial_datastructures.html`](Threejs_tutorial_datastructures.html): exemple bàsic sense renderitzar. Crea un cub i mostra la seva geometria i els seus atributs a la consola.
+- [`Threejs_tutorial_datastructures.html`](Threejs_tutorial_datastructures.html): exemple bàsic sense renderitzar. Crea un cub i mostra la seva geometria i els seus atributs a la consola. Per què no es veu?
+Aquest exemple crea un cub i en mostra la geometria i els vèrtexs a la consola, però no el dibuixa a la pantalla. En Three.js, “renderitzar” vol dir dibuixar l’escena des del punt de vista d’una càmera. Per fer-ho, cal una càmera i cridar renderer.render(escena, càmera). Els altres exemples sí que ho fan.
 - [`Threejs_tutorial_camera.html`](Threejs_tutorial_camera.html): mostra una càmera en perspectiva i un cub estàtic. També imprimeix les matrius de la càmera i l'objecte a la consola.
 - [`Threejs_tutorial_transforms.html`](Threejs_tutorial_transforms.html): modifica la posició, la rotació i l'escala d'un cub i mostra la seva matriu de transformació a la consola.
 - [`Threejs_tutorial_scene.html`](Threejs_tutorial_scene.html): crea una escena amb llum ambient i llum direccional i mostra els objectes i elements de l'escena a la consola.
