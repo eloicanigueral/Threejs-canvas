@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1" />
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+    <style>
+      body {
+        margin: 0px;
+        overflow: hidden;
+      }
+    </style>
+
+    <title>Three.js basic setup</title>
+  </head>
+
+  <body>
+    <script type="module">
+      import * as THREE from 'https://unpkg.com/three@latest/build/three.module.js';
+      // create a WebGLRenderer and set its width and height
+      const renderer = new THREE.WebGLRenderer( );
+      renderer.setSize( window.innerWidth, window.innerHeight );
+
+      // add the automatically created canvas element to the page
+      document.body.appendChild( renderer.domElement );
+
+      // create a Scene
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color( 0x000000 );
+
+      // create a PerspectiveCamera
+      const fov = 75;
+      const aspect = window.innerWidth / window.innerHeight;
+      const nearClippingPlane = 0.1;
+      const farClippingPlane = 1000;
+      const camera = new THREE.PerspectiveCamera( fov, aspect, nearClippingPlane, farClippingPlane );
+      camera.position.set( 0, 0, 20 );
+
+      // create a TorusKnotBufferGeometry
+      const cube = new THREE.BoxGeometry( 7, 7, 7 ); //for the cube
+      const sphere = new THREE.SphereGeometry( 5, 10, 16 );
+
+      // create a MeshStandardMaterial and set its color to purple
+      const mat_cube = new THREE.MeshStandardMaterial( {
+        color: 0xfff, //for painting the cube 
+      } );
+
+      const mat_sph = new THREE.MeshStandardMaterial( {
+        color: 0x00aaff, //for painting the cube 
+      } );
+
+      // create a Mesh containing the geometry and material and add it to the scene
+      const mesh_c = new THREE.Mesh( cube, mat_cube );
+      scene.add( mesh_c );
+
+      const mesh_s = new THREE.Mesh( sphere, mat_sph );
+      mesh_s.position.x = +10; //per desplacar la esfera a la dreta
+      mesh_s.position.z = -10;
+      scene.add( mesh_s );
+
+      // create a dark grey ambient light with an intensity of 1.0 and add it to the scene
+      const ambientLight = new THREE.AmbientLight( 0x666666, 1.0 );  
+      scene.add( ambientLight );
+
+      // Create a white directional light with an intensity of 1.0
+      const directionalLight = new THREE.DirectionalLight( 0xffffff, 1.0 );
+      directionalLight.position.set( 0, 10, 0 );
+      scene.add( directionalLight );
+
+      function animate() {
+        // schedule the animate function to be called at the start of every frame
+        requestAnimationFrame( animate );
+        
+        // increase the mesh's rotation each frame
+        mesh_c.rotation.z += 0.01;
+        mesh_c.rotation.x += 0.01;
+        mesh_c.rotation.y += 0.01;
+
+        if (mesh_s.position.x > 0) {
+          mesh_s.position.x -= 0.02; // Velocitat del moviment
+        }
+        
+        // render a frame
+        renderer.render( scene, camera );
+      }
+      animate();
+    
+    </script>
+    <a href="index.html">Return to Index</a>
+  </body>
+
+</html>
