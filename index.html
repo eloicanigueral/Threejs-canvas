@@ -1,20 +1,362 @@
 <!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three.js — proves en 3D</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f3f2ec;
+        --ink: #20211d;
+        --muted: #73746c;
+        --line: #d7d7ce;
+        --acid: #d5ef66;
+      }
 
-<body>
-    <br>
-    <a href="Threejs_tutorial_datastructures.html">First one, without rendering</a>
-    <br><br>
-    <a href="Threejs_tutorial_camera.html">Static example</a>
-    <br><br>
-    <a href="Threejs_tutorial_transforms.html">Static example (change and experimetn with forms and colors)</a>
-    <br><br>
-    <a href="Threejs_tutorial_scene.html">Same static example, with shadows and depth</a>
-    <br><br>
-    <a href="Threejs_example.html">Example base (rare form moving)</a>
-    <br><br>
-    <a href="Threejs_cube&sphere.html">My example (Cube and sphere moving)</a>
-    <br><br><br><br>
-    <a href="https://threejs.org/"> The web of Threejs to look for some more features</a>
-    <br><br>
-    <a href="https://observablehq.com/d/20142401d6f00efb"> Examples from the teacher</a>
-</body>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(100% - 64px, 1080px);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--ink);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .topbar span:last-child {
+        color: var(--muted);
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 48px;
+        align-items: end;
+        padding: 78px 0 66px;
+      }
+
+      .kicker,
+      .section-label {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        max-width: 700px;
+        margin: 0;
+        font-size: clamp(4rem, 11vw, 8rem);
+        font-weight: 750;
+        line-height: 0.82;
+        letter-spacing: -0.095em;
+      }
+
+      h1 span {
+        color: #77796b;
+        font-weight: 400;
+      }
+
+      .intro-copy {
+        max-width: 300px;
+        padding-bottom: 5px;
+      }
+
+      .intro-copy p {
+        margin: 0;
+        color: #55564f;
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .examples {
+        border-top: 1px solid var(--ink);
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 22px 0 16px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .section-heading span {
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.75rem;
+      }
+
+      .example {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr) minmax(180px, 0.7fr) 24px;
+        gap: 18px;
+        align-items: center;
+        min-height: 82px;
+        padding: 14px 14px 14px 0;
+        border-top: 1px solid var(--line);
+        text-decoration: none;
+        transition: background-color 160ms ease, padding 160ms ease;
+      }
+
+      .example:hover,
+      .example:focus-visible {
+        padding-right: 20px;
+        padding-left: 14px;
+        background: var(--acid);
+        outline: none;
+      }
+
+      .number {
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.78rem;
+      }
+
+      .example strong {
+        font-size: 1.08rem;
+        font-weight: 600;
+      }
+
+      .description {
+        color: var(--muted);
+        font-size: 0.87rem;
+        line-height: 1.45;
+      }
+
+      .arrow {
+        font-size: 1.1rem;
+        text-align: right;
+      }
+
+      .how {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 64px;
+        margin-top: 82px;
+        padding: 34px 0 40px;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .how h2 {
+        max-width: 300px;
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+      }
+
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: #55564f;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .steps li:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .steps code {
+        color: var(--ink);
+        font-family: "Courier New", monospace;
+        font-size: 0.85em;
+      }
+
+      .step-number {
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.75rem;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 0 34px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      footer a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 700px) {
+        .page {
+          width: min(100% - 36px, 1080px);
+        }
+
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          padding: 62px 0 48px;
+        }
+
+        .intro-copy {
+          max-width: 420px;
+        }
+
+        .example {
+          grid-template-columns: 34px 1fr 22px;
+          gap: 10px;
+          min-height: 78px;
+        }
+
+        .description {
+          grid-column: 2;
+          grid-row: 2;
+          margin-top: -8px;
+        }
+
+        .arrow {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+
+        .how {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          margin-top: 60px;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <nav class="topbar" aria-label="Capçalera">
+        <span>Three.js / quadern de proves</span>
+        <span>Exercicis 3D · navegador</span>
+      </nav>
+
+      <header class="intro">
+        <div>
+          <p class="kicker">Un petit laboratori web</p>
+          <h1>Provant<br /><span>en 3D.</span></h1>
+        </div>
+        <div class="intro-copy">
+          <p>Exercicis fets per entendre com es construeix una escena 3D: càmera, formes, llums i una mica de moviment.</p>
+        </div>
+      </header>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <div class="section-heading">
+          <h2 id="examples-title">Tria un experiment</h2>
+          <span>06 pàgines</span>
+        </div>
+
+        <a class="example" href="Threejs_tutorial_datastructures.html">
+          <span class="number">01</span>
+          <strong>Estructura de dades</strong>
+          <span class="description">Un cub per mirar-ne la geometria i els vèrtexs.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="example" href="Threejs_tutorial_camera.html">
+          <span class="number">02</span>
+          <strong>Càmera</strong>
+          <span class="description">Perspectiva, cub estàtic i matrius a la consola.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="example" href="Threejs_tutorial_transforms.html">
+          <span class="number">03</span>
+          <strong>Transformacions</strong>
+          <span class="description">Canvia la posició, la rotació i l'escala d'un cub.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="example" href="Threejs_tutorial_scene.html">
+          <span class="number">04</span>
+          <strong>Escena i llums</strong>
+          <span class="description">Un objecte amb llum ambient i llum direccional.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="example" href="Threejs_example.html">
+          <span class="number">05</span>
+          <strong>Torus Knot</strong>
+          <span class="description">Una forma morada que va girant.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="example" href="Threejs_cube%26sphere.html">
+          <span class="number">06</span>
+          <strong>Cub i esfera</strong>
+          <span class="description">El cub gira i l'esfera es mou cap a l'esquerra.</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div>
+          <p class="section-label">En poques paraules</p>
+          <h2 id="how-title">Com apareix el 3D a la pantalla?</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="step-number">01</span><span>Cada fitxer HTML importa Three.js des d'un CDN amb <code>import * as THREE</code>.</span></li>
+          <li><span class="step-number">02</span><span>El codi crea una escena, una càmera i les formes. Cada forma és una malla (<code>Mesh</code>): geometria + material.</span></li>
+          <li><span class="step-number">03</span><span>El renderitzador dibuixa l'escena dins d'un canvas a la pàgina. La càmera defineix què s'hi veu.</span></li>
+          <li><span class="step-number">04</span><span>Als exemples animats, <code>requestAnimationFrame</code> torna a dibuixar cada fotograma mentre el codi mou o gira els objectes.</span></li>
+        </ol>
+      </section>
+
+      <footer>
+        <span>Obre qualsevol exemple des d'aquí i torna amb l'enllaç del final de la pàgina.</span>
+        <a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js docs ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

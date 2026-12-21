@@ -10,6 +10,16 @@ Obre directament [`index.html`](index.html) al navegador. Aquesta pàgina funcio
 
 Els exemples necessiten una connexió a Internet per carregar Three.js i un navegador amb suport de WebGL.
 
+## Com funciona
+
+Cada exemple és una pàgina HTML amb el codi JavaScript a dins. El codi importa Three.js des d'Internet i, als exemples que es dibuixen, prepara tres peces:
+
+- **Escena:** conté els objectes i les llums.
+- **Càmera:** determina des de quin punt es veu l'escena.
+- **Renderitzador:** dibuixa la vista de la càmera en un canvas del navegador.
+
+Els objectes visibles són malles (`Mesh`), creades combinant una geometria (la forma) i un material (l'aspecte). Als exemples animats, `requestAnimationFrame` repeteix el dibuix i el codi canvia la rotació o la posició entre fotogrames. El primer exemple se centra en les dades de la geometria i les mostra a la consola, sense dibuixar una escena.
+
 ## Els exemples
 
 - [`Threejs_tutorial_datastructures.html`](Threejs_tutorial_datastructures.html): exemple bàsic sense renderitzar. Crea un cub i mostra la seva geometria i els seus atributs a la consola.
